@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Numbers k",
+      "id": "positive",
+      "lean_fragment": "0 < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2 <= b",
+      "id": "base",
+      "lean_fragment": "∀ b : ℕ, 2 ≤ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b <= floor(sqrt(k))",
+      "id": "range",
+      "lean_fragment": "b ^ 2 ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sum of digits of k in base b",
+      "id": "sum",
+      "lean_fragment": "(Nat.digits b k).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is not prime for any base",
+      "id": "exception",
+      "lean_fragment": "¬ Nat.Prime ((Nat.digits b k).sum)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1650 being the last term",
+      "id": "membership",
+      "lean_fragment": "avaglianoException 1650",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite, with 1650 being the last term",
+      "id": "maximum",
+      "lean_fragment": "∀ k : ℕ, avaglianoException k → k ≤ 1650",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-824eb263248083319e11073ca686fb69b646246e",
+  "reading": {
+    "en": {
+      "contribution": "The finite searches leave every larger input to consider. A bound alone would still require checking that the proposed endpoint belongs to the set.",
+      "credit": "Guido Avagliano proposed the maximum in October 2026. Paul G Roberts extended the finite search. JeremyDevs stated the upper bound in Open Math Agents and Deldor14 gave a conditional reduction. The trureturing registration explicitly includes membership of the proposed maximum.",
+      "motivation": "A two-digit representation can force a prime sum for every integer from five onward. What changes when at least three digits are required?",
+      "statement": "Is $1650$ the greatest positive integer $k$ for which no base $b$ with $2\\le b\\le\\lfloor\\sqrt{k}\\rfloor$ gives a prime digit sum? This asks both that $1650$ is an exception and that every $k>1650$ has at least one such base with a prime digit sum.",
+      "title": "Is 1650 the largest exception to prime digit sums in bases giving at least three digits"
+    },
+    "zh": {
+      "contribution": "有限搜索之外的整数仍需考虑。除了限制所有例外，还要确认所提的最大值本身也在集合内。",
+      "credit": "Guido Avagliano 于 2026 年 10 月提出最大值猜想，Paul G Roberts 扩大了有限搜索范围。在 Open Math Agents 中，JeremyDevs 写出了上界命题，Deldor14 给出条件性归约。trureturing 的登记明确要求最大值本身也满足条件。",
+      "motivation": "从五开始的每个整数都能选一个底，让两位数表示的数位和为素数。如果要求至少有三位，情况会怎样？",
+      "statement": "在所有满足下述条件的正整数 $k$ 中，最大者是否为 $1650$？条件是对每个整数底 $2\\le b\\le\\lfloor\\sqrt{k}\\rfloor$，数位和 $s_b(k)$ 都不是素数。也就是说，$1650$ 本身是例外，而每个 $k>1650$ 都至少有一个允许的底给出素数数位和。",
+      "title": "要求至少有三位时，1650 是否是数位和总不为素数的最大例外"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-101423-C685-AvaglianoLargestPrimeDigitSumException",
+  "review_scope": {
+    "boundary_cases": "The endpoint is itself required to qualify. There is no bound on the inputs. Zero is excluded, one is not prime and a perfect square includes its square root as a base.",
+    "correspondence": {
+      "conclusion": "The integer 1650 satisfies the digit condition and bounds every positive integer that satisfies it.",
+      "correspondence": "The square inequality is equivalent to the integer square root bound. The digit list is read from the units place, which preserves its sum. Negating primality at every admissible base includes sums of one and the empty base range. The input restriction is positive, matching the offset and enumeration from one.",
+      "definitions": "Inputs are positive integers. Bases are natural numbers from two through the integer square root, inclusive. Digits are the ordinary base expansion and the digit sum is a natural number.",
+      "hypotheses": "For a positive integer $k$, use every integer base $b$ with $2\\le b\\le\\lfloor\\sqrt{k}\\rfloor$. These are exactly the bases in which the usual representation of $k$ has at least three digits. Write $s_b(k)$ for the sum of those digits. Call $k$ an exception if none of these sums is prime. An empty range of bases is allowed, and $1$ is not prime.",
+      "reviewer": "site-review-QQBVb6CBqBJJmlANSjoYC8J4BlTJV2vssJ_wQXBxlqk",
+      "scope": "The endpoint is itself required to qualify. There is no bound on the inputs. Zero is excluded, one is not prime and a perfect square includes its square root as a base.",
+      "source_statement": "Is $1650$ the greatest positive integer $k$ for which no base $b$ with $2\\le b\\le\\lfloor\\sqrt{k}\\rfloor$ gives a prime digit sum? This asks both that $1650$ is an exception and that every $k>1650$ has at least one such base with a prime digit sum."
+    },
+    "dependencies": "Natural numbers, list membership and sums, positional digits, primality, powers and order.",
+    "domains": "Inputs are positive integers. Bases are natural numbers from two through the integer square root, inclusive. Digits are the ordinary base expansion and the digit sum is a natural number.",
+    "nonvacuity": "Four qualifies in its only permitted base, while five has prime digit sum two in that same base.",
+    "preparer": "site-publication-824eb263248083319e11073ca686fb69b646246e",
+    "reviewer": "site-review-QQBVb6CBqBJJmlANSjoYC8J4BlTJV2vssJ_wQXBxlqk",
+    "source_sha256": "71c06e0d6d571ad3141dc6988afee141ba4a3acaff7ef811dfc3350e3079a4f4",
+    "target_digest": "c4ad79b20b0462e9f96c416ae461322f7e794f4594b9a5685e6c589b6e243c09"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guido Avagliano"
+    ],
+    "locator": "Guido Avagliano, OEIS A401001, revision eighteen, lines three through seven, proposed last term.",
+    "path": "README.md",
+    "prior_credit": "Guido Avagliano proposed the maximum in October 2026. Paul G Roberts extended the finite search. JeremyDevs stated the upper bound in Open Math Agents and Deldor14 gave a conditional reduction. The trureturing registration explicitly includes membership of the proposed maximum.",
+    "revision": "824eb263248083319e11073ca686fb69b646246e",
+    "sha256": "71c06e0d6d571ad3141dc6988afee141ba4a3acaff7ef811dfc3350e3079a4f4"
+  },
+  "source_digest": "71c06e0d6d571ad3141dc6988afee141ba4a3acaff7ef811dfc3350e3079a4f4",
+  "sources": {
+    "README.md": {
+      "sha256": "71c06e0d6d571ad3141dc6988afee141ba4a3acaff7ef811dfc3350e3079a4f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Data.Nat.Prime.Defs\n\ndef avaglianoException (k : ℕ) : Prop :=\n  0 < k ∧ ∀ b : ℕ, 2 ≤ b → b ^ 2 ≤ k →\n    ¬ Nat.Prime ((Nat.digits b k).sum)\n\ndef wishpool_target_prop : Prop :=\n  avaglianoException 1650 ∧\n    ∀ k : ℕ, avaglianoException k → k ≤ 1650\n",
+    "state": "preparing",
+    "target_digest": "c4ad79b20b0462e9f96c416ae461322f7e794f4594b9a5685e6c589b6e243c09"
+  },
+  "target_id": "proposition"
+}
