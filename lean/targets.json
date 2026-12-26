@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-101423-C685-AvaglianoLargestPrimeDigitSumException",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c4ad79b20b0462e9f96c416ae461322f7e794f4594b9a5685e6c589b6e243c09",
+      "source": {
+        "revision": "824eb263248083319e11073ca686fb69b646246e",
+        "path": "README.md",
+        "sha256": "71c06e0d6d571ad3141dc6988afee141ba4a3acaff7ef811dfc3350e3079a4f4",
+        "authors": [
+          "Guido Avagliano"
+        ],
+        "locator": "Guido Avagliano, OEIS A401001, revision eighteen, lines three through seven, proposed last term.",
+        "prior_credit": "Guido Avagliano proposed the maximum in October 2026. Paul G Roberts extended the finite search. JeremyDevs stated the upper bound in Open Math Agents and Deldor14 gave a conditional reduction. The trureturing registration explicitly includes membership of the proposed maximum."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is $1650$ the greatest positive integer $k$ for which no base $b$ with $2\\le b\\le\\lfloor\\sqrt{k}\\rfloor$ gives a prime digit sum? This asks both that $1650$ is an exception and that every $k>1650$ has at least one such base with a prime digit sum.",
+          "title": "Is 1650 the largest exception to prime digit sums in bases giving at least three digits",
+          "value": "The finite searches leave every larger input to consider. A bound alone would still require checking that the proposed endpoint belongs to the set."
+        },
+        "zh": {
+          "statement": "在所有满足下述条件的正整数 $k$ 中，最大者是否为 $1650$？条件是对每个整数底 $2\\le b\\le\\lfloor\\sqrt{k}\\rfloor$，数位和 $s_b(k)$ 都不是素数。也就是说，$1650$ 本身是例外，而每个 $k>1650$ 都至少有一个允许的底给出素数数位和。",
+          "title": "要求至少有三位时，1650 是否是数位和总不为素数的最大例外",
+          "value": "有限搜索之外的整数仍需考虑。除了限制所有例外，还要确认所提的最大值本身也在集合内。"
+        }
+      }
+    }
+  }
 }
